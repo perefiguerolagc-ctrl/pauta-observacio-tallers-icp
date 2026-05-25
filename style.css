@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   DISSENY DE MÀXIMA QUALITAT I USABILITAT MÒBIL - MUSEU ICP
+   Estil de darrera generació: Glassmorphism, Micro-animacions i Disseny adaptatiu mòbil pur.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Fonts */
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* TEMA CLAR */
+    --bg-app: #f0f4f8;
+    --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-header: rgba(15, 23, 42, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #94a3b8;
+    
+    /* Colors Premium de Marca (Estil Museogràfic / Paleontològic) */
+    --color-primary: #1e3a8a; /* Blau fosc profund */
+    --color-primary-light: rgba(30, 58, 138, 0.08);
+    --color-secondary: #d97706; /* Terracota ocre intens */
+    --color-secondary-light: rgba(217, 119, 6, 0.08);
+    --color-accent: #0d9488; /* Turquesa marí fòssil */
+    --color-glow: rgba(30, 58, 138, 0.15);
+    
+    /* Escala 1-4 de la Pauta (Colors HSL millorats) */
+    --color-score-1: #e11d48; /* Gens - Vermell */
+    --color-score-1-bg: rgba(225, 29, 72, 0.12);
+    --color-score-2: #ea580c; /* Poc - Taronja */
+    --color-score-2-bg: rgba(234, 88, 12, 0.12);
+    --color-score-3: #0d9488; /* Bastant - Blau-verd */
+    --color-score-3-bg: rgba(13, 148, 136, 0.12);
+    --color-score-4: #16a34a; /* Totalment - Verd */
+    --color-score-4-bg: rgba(22, 163, 74, 0.15);
+    
+    /* Estructura visual moderníssima (Glassmorphism) */
+    --border-color: rgba(226, 232, 240, 0.8);
+    --border-radius-sm: 10px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    
+    --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 8px 16px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 20px 32px rgba(15, 23, 42, 0.08);
+    
+    --glass-blur: blur(12px);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    /* TEMA FOSC (Estil laboratori paleontològic elegant) */
+    --bg-app: #090d16;
+    --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+    --bg-card: rgba(20, 28, 47, 0.8);
+    --bg-header: rgba(9, 13, 22, 0.95);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-light: #475569;
+    
+    --color-primary: #3b82f6;
+    --color-primary-light: rgba(59, 130, 246, 0.15);
+    --color-secondary: #f59e0b;
+    --color-secondary-light: rgba(245, 158, 11, 0.15);
+    --color-accent: #2dd4bf;
+    --color-glow: rgba(59, 130, 246, 0.3);
+    
+    --border-color: rgba(51, 65, 85, 0.6);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.07);
+    
+    --color-score-1-bg: rgba(225, 29, 72, 0.25);
+    --color-score-2-bg: rgba(234, 88, 12, 0.25);
+    --color-score-3-bg: rgba(13, 148, 136, 0.25);
+    --color-score-4-bg: rgba(22, 163, 74, 0.25);
+    
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 24px 48px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================================
+   RESET & ANIMACIONS MICRO
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.5;
+    padding-bottom: 0; /* S'ajusta per a barra mòbil */
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all var(--transition-fast);
+}
+
+/* ==========================================================================
+   DISSENY DE LA CAPÇALERA (HEADER)
+   ========================================================================== */
+
+header {
+    background-color: var(--bg-header);
+    backdrop-filter: var(--glass-blur);
+    color: #ffffff;
+    padding: 1.25rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    display: inline-block;
+    filter: drop-shadow(0 2px 8px var(--color-glow));
+    animation: slowPulse 3s infinite ease-in-out;
+}
+
+@keyframes slowPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(5deg); }
+}
+
+.logo-text h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-text span {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.btn-theme-toggle {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.btn-theme-toggle:hover {
+    background-color: rgba(255,255,255,0.15);
+    transform: rotate(15deg);
+}
+
+/* ==========================================================================
+   NAVEGACIÓ PRINCIPAL RESPONSIVE (DESKTOP)
+   ========================================================================== */
+
+.app-nav {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 77px;
+    z-index: 90;
+    box-shadow: var(--shadow-sm);
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.nav-tabs {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+}
+
+.nav-tab {
+    flex: 1;
+    padding: 1.1rem 0.5rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 4px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.nav-tab span {
+    font-size: 1.25rem;
+}
+
+.nav-tab:hover {
+    color: var(--text-main);
+    background-color: rgba(0,0,0,0.02);
+}
+
+.nav-tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   CONTENIDOR I TARGETES (CARDS)
+   ========================================================================== */
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem 5rem 1.5rem; /* Espai inferior per a barra mòbil */
+    min-height: 75vh;
+}
+
+.app-view {
+    display: none;
+    animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-view.active {
+    display: block;
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estil general de targeta Glassmorphism */
+.glass-card {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-md);
+    border: var(--glass-border);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.glass-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(30, 58, 138, 0.2);
+}
+
+/* ==========================================================================
+   VISTA: TAULER DE CONTROL (DASHBOARD)
+   ========================================================================== */
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.kpi-card {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow-md);
+    border: var(--glass-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 100% 0%, var(--color-glow) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.kpi-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.kpi-card.total .kpi-icon { background-color: var(--color-primary-light); color: var(--color-primary); }
+.kpi-card.mitjana .kpi-icon { background-color: var(--color-score-4-bg); color: var(--color-score-4); }
+.kpi-card.taller .kpi-icon { background-color: var(--color-secondary-light); color: var(--color-secondary); }
+
+.kpi-info span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.kpi-info h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Disseny en graella del Dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card, .list-card {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-md);
+    border: var(--glass-border);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.85rem;
+}
+
+.card-header h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.chart-wrapper {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Punts forts i febles */
+.sw-section {
+    padding: 1.25rem;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.sw-section.strengths {
+    background-color: var(--color-score-4-bg);
+    border-left: 5px solid var(--color-score-4);
+}
+
+.sw-section.weaknesses {
+    background-color: var(--color-score-1-bg);
+    border-left: 5px solid var(--color-score-1);
+}
+
+.sw-section h4 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sw-section.strengths h4 { color: var(--color-score-4); }
+.sw-section.weaknesses h4 { color: var(--color-score-1); }
+
+.sw-list {
+    list-style: none;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sw-list li {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: var(--text-main);
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+[data-theme="dark"] .sw-list li {
+    background-color: rgba(15, 23, 42, 0.6);
+}
+
+/* ==========================================================================
+   WIZARD FORMULARI MULTI-PAS & ELEMENT INTERACTIU
+   ========================================================================== */
+
+.wizard-container {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: var(--glass-border);
+    overflow: hidden;
+}
+
+.wizard-header {
+    background-color: var(--color-primary-light);
+    padding: 1.5rem 2.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.wizard-title h2 {
+    font-size: 1.4rem;
+    color: var(--color-primary);
+}
+
+.wizard-title p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 350px;
+}
+
+.progress-bar-bg {
+    background-color: var(--border-color);
+    height: 10px;
+    border-radius: 6px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    height: 100%;
+    width: 0%;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(30, 58, 138, 0.3);
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    min-width: 60px;
+    text-align: right;
+}
+
+.wizard-step {
+    display: none;
+    padding: 2.25rem;
+}
+
+.wizard-step.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Graella del Formulari */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background-color: rgba(240, 244, 248, 0.7);
+    outline: none;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+
+[data-theme="dark"] .form-group input, 
+[data-theme="dark"] .form-group select, 
+[data-theme="dark"] .form-group textarea {
+    background-color: rgba(9, 13, 22, 0.6);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-glow);
+    background-color: var(--bg-card);
+}
+
+/* Llista i Targetes de Pauta */
+.pauta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.pauta-item {
+    background-color: rgba(240, 244, 248, 0.4);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    transition: all var(--transition-fast);
+}
+
+[data-theme="dark"] .pauta-item {
+    background-color: rgba(9, 13, 22, 0.3);
+}
+
+.pauta-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: rgba(30, 58, 138, 0.15);
+}
+
+.item-content {
+    flex: 1;
+}
+
+.item-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.item-text {
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+/* Segmented Control 1-4 RÀPID */
+.scale-selector {
+    display: flex;
+    background-color: rgba(240, 244, 248, 0.8);
+    padding: 5px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    width: max-content;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+[data-theme="dark"] .scale-selector {
+    background-color: rgba(9, 13, 22, 0.8);
+}
+
+.scale-btn {
+    border: none;
+    background: transparent;
+    padding: 0.65rem 1.15rem;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    min-height: 48px; /* Tàctil */
+}
+
+.scale-btn span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.scale-btn:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Botons actius il·luminats (Premium glow) */
+.scale-btn[data-val="1"].active {
+    background-color: var(--color-score-1-bg);
+    color: var(--color-score-1);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.2);
+}
+.scale-btn[data-val="2"].active {
+    background-color: var(--color-score-2-bg);
+    color: var(--color-score-2);
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.2);
+}
+.scale-btn[data-val="3"].active {
+    background-color: var(--color-score-3-bg);
+    color: var(--color-score-3);
+    box-shadow: 0 0 10px rgba(13, 148, 136, 0.2);
+}
+.scale-btn[data-val="4"].active {
+    background-color: var(--color-score-4-bg);
+    color: var(--color-score-4);
+    box-shadow: 0 0 10px rgba(22, 163, 74, 0.2);
+}
+
+/* Footer del Formulari */
+.wizard-footer {
+    padding: 1.5rem 2.25rem;
+    background-color: rgba(240, 244, 248, 0.6);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+[data-theme="dark"] .wizard-footer {
+    background-color: rgba(9, 13, 22, 0.4);
+}
+
+.btn {
+    padding: 0.85rem 1.65rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-app);
+    border-color: var(--text-muted);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 0 15px rgba(30, 58, 138, 0.3);
+}
+
+.btn-success {
+    background-color: var(--color-score-4);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: #15803d;
+    box-shadow: 0 0 15px rgba(22, 163, 74, 0.3);
+}
+
+/* ==========================================================================
+   CERCA, FILTRATGE I LLISTAT DE REGISTRES
+   ========================================================================== */
+
+.filter-panel {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: var(--glass-border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1.25rem;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filter-group select, .filter-group input {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: rgba(240, 244, 248, 0.7);
+    outline: none;
+    font-size: 0.88rem;
+    transition: all var(--transition-fast);
+}
+
+[data-theme="dark"] .filter-group select, 
+[data-theme="dark"] .filter-group input {
+    background-color: rgba(9, 13, 22, 0.6);
+}
+
+.filter-group select:focus, .filter-group input:focus {
+    border-color: var(--color-primary);
+    background-color: var(--bg-card);
+}
+
+.obs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.75rem;
+}
+
+.obs-card {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-md);
+    border: var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.obs-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(30, 58, 138, 0.2);
+}
+
+.obs-card.draft-card { border-left: 6px solid var(--color-secondary); }
+.obs-card.done-card { border-left: 6px solid var(--color-primary); }
+
+.obs-card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.obs-card-badge.draft { background-color: var(--color-secondary-light); color: var(--color-secondary); }
+.obs-card-badge.done { background-color: var(--color-primary-light); color: var(--color-primary); }
+
+.obs-card-header {
+    margin-bottom: 1.25rem;
+    padding-right: 5.5rem;
+}
+
+.obs-card-header h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text-main);
+}
+
+.obs-card-header p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+.obs-card-details {
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.obs-card-details span strong {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.obs-card-scores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.obs-score-global {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.score-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    box-shadow: var(--shadow-sm);
+}
+
+.score-badge.high { background-color: var(--color-score-4-bg); color: var(--color-score-4); }
+.score-badge.mid { background-color: var(--color-score-2-bg); color: var(--color-score-2); }
+.score-badge.low { background-color: var(--color-score-1-bg); color: var(--color-score-1); }
+
+.score-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.obs-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.btn-icon:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+.btn-icon.delete:hover {
+    background-color: var(--color-score-1-bg);
+    color: var(--color-score-1);
+    border-color: var(--color-score-1);
+}
+
+/* ==========================================================================
+   FITXA DE DETALL (MODAL)
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(9, 13, 22, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: var(--glass-border);
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    padding: 1.5rem 2.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal-header h3 {
+    font-size: 1.4rem;
+}
+
+.btn-close-modal {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    font-size: 1.75rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close-modal:hover {
+    background-color: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+}
+
+.modal-body {
+    padding: 2.25rem;
+}
+
+/* ==========================================================================
+   IMPORTACIÓ / EXPORTACIÓ
+   ========================================================================== */
+
+.io-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.io-box {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    transition: all var(--transition-normal);
+}
+
+.io-box.dragover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    transform: scale(1.02);
+}
+
+.io-icon {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 10px var(--color-glow));
+}
+
+/* ==========================================================================
+   ALERTES TOAST & ALTRES
+   ========================================================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    padding: 1.1rem 1.75rem;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    gap: 0.85rem;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: toastSlideIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.active { display: flex; }
+.toast.success { background-color: var(--color-score-4); }
+.toast.error { background-color: var(--color-score-1); }
+
+@keyframes toastSlideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.no-data {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-muted);
+}
+
+.no-data-icon {
+    font-size: 4.5rem;
+    opacity: 0.4;
+    margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   CODI DE RESPONSIVITAT PER A DISPOSITIUS MÒBILS I TAULETES (AMB BARRA NATIVA)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    /* Quadrícula de Dashboard en columnes */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    header {
+        padding: 1rem 1.25rem;
+    }
+    
+    .logo-icon {
+        font-size: 1.75rem;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.15rem;
+    }
+    
+    .logo-text span {
+        font-size: 0.65rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    
+    .filter-panel {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .io-panel {
+        grid-template-columns: 1fr;
+    }
+    
+    .pauta-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.25rem;
+    }
+    
+    .scale-selector {
+        width: 100%;
+    }
+    
+    .scale-btn {
+        flex: 1; /* Omplir tot l'ample de manera equitativa */
+        width: auto;
+        padding: 0.65rem 0.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* INTERFÍCIE NATIVA MÒBIL (BARRA DE NAVEGACIÓ INFERIOR COPSADA) */
+@media (max-width: 600px) {
+    main {
+        padding-bottom: 6rem; /* Més marge inferior per no ser tapat per la barra */
+        margin-top: 1rem;
+    }
+    
+    .app-nav {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-bottom: none;
+        border-top: 1px solid var(--border-color);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+        border-radius: 20px 20px 0 0;
+        z-index: 999;
+        overflow: hidden;
+    }
+    
+    .nav-tabs {
+        padding: 0;
+    }
+    
+    .nav-tab {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.75rem 0.2rem 0.85rem 0.2rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        border-bottom: none;
+        border-top: 3px solid transparent;
+        letter-spacing: -0.2px;
+    }
+    
+    .nav-tab.active {
+        border-top-color: var(--color-primary);
+        background-color: var(--color-primary-light);
+    }
+    
+    .nav-tab span {
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+    
+    .wizard-header {
+        padding: 1.25rem;
+    }
+    
+    .wizard-step {
+        padding: 1.25rem;
+    }
+    
+    .wizard-footer {
+        padding: 1.25rem;
+        justify-content: stretch;
+    }
+    
+    .wizard-footer button, 
+    .wizard-footer .btn {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .toast {
+        bottom: 80px; /* Pujar per sobre la barra inferior */
+        right: 12px;
+        left: 12px;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .modal-overlay {
+        padding: 1rem 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-text {
+        display: none;
+    }
+    #btn-nova-obs {
+        padding: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

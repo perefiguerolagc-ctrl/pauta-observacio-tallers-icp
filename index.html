@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eina de registre i anàlisi d'observacions dels tallers educatius del Museu ICP (Institut Català de Paleontologia Miquel Crusafont).">
+    <title>Observacions de Tallers | Museu ICP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CAPÇALERA PRINCIPAL INSTITUCIONAL -->
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">🦕</span>
+            <div class="logo-text">
+                <h1>Museu ICP</h1>
+                <span>Pauta d'Observació de Tallers Educatius</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button id="btn-nova-obs" class="btn btn-secondary" style="font-weight: 700; background-color: var(--color-secondary-light); border-color: var(--color-secondary); color: var(--color-secondary);">
+                <span>➕</span> <span class="btn-text">Nova Observació</span>
+            </button>
+            <button class="btn-theme-toggle" aria-label="Canvia el tema visual">🌙</button>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓ D'APLICACIÓ (PESTANYES) -->
+    <nav class="app-nav" aria-label="Navegació principal">
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-view="view-dashboard">
+                <span>📊</span> Tauler de Control
+            </button>
+            <button class="nav-tab" data-view="view-llistat">
+                <span>📋</span> Llistat i Cerca
+            </button>
+            <button class="nav-tab" data-view="view-formulari">
+                <span>✏️</span> Formulari de Registre
+            </button>
+            <button class="nav-tab" data-view="view-io">
+                <span>📥</span> Importar / Exportar
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTENIDOR PRINCIPAL PER A LES VISTES -->
+    <main>
+
+        <!-- 1. VISTA: TAULER DE CONTROL (DASHBOARD) -->
+        <section id="view-dashboard" class="app-view active" aria-labelledby="heading-dashboard">
+            <h2 id="heading-dashboard" style="display: none;">Tauler de Control</h2>
+            
+            <!-- Resum Kpis -->
+            <div class="dashboard-summary">
+                <div class="kpi-card total">
+                    <div class="kpi-icon">📝</div>
+                    <div class="kpi-info">
+                        <span>Total Observacions</span>
+                        <h3 id="kpi-total-obs">0</h3>
+                    </div>
+                </div>
+                <div class="kpi-card mitjana">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-info">
+                        <span>Mitjana Global Museu</span>
+                        <h3 id="kpi-mitjana-global">0.00</h3>
+                    </div>
+                </div>
+                <div class="kpi-card taller">
+                    <div class="kpi-icon">🦕</div>
+                    <div class="kpi-info">
+                        <span>Taller més Observat</span>
+                        <h3 id="kpi-taller-popular">-</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gràfics i Punts d'Anàlisi -->
+            <div class="dashboard-grid">
+                <!-- Gràfic SVG de mitjanes per bloc -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>📊 Mitjanes Generals de Tallers per Bloc de Pauta</h3>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">(escala de valoració de 1 a 4)</span>
+                    </div>
+                    <div class="chart-wrapper" id="dashboard-chart-container">
+                        <!-- Es carrega mitjançant SVG dinàmic en JS -->
+                    </div>
+                </div>
+
+                <!-- Fortaleses i Oportunitats de millora globals -->
+                <div class="list-card">
+                    <div class="card-header">
+                        <h3>🔍 Diagnòstic Global de Tallers</h3>
+                    </div>
+                    <div class="strength-weakness-panel">
+                        <div class="sw-section strengths">
+                            <h4>★ Principals Fortaleses</h4>
+                            <ul id="dashboard-strengths" class="sw-list">
+                                <!-- Dinàmic -->
+                            </ul>
+                        </div>
+                        <div class="sw-section weaknesses">
+                            <h4>⚠️ Oportunitats de Millora</h4>
+                            <ul id="dashboard-weaknesses" class="sw-list">
+                                <!-- Dinàmic -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. VISTA: FORMULARI DE REGISTRE (WIZARD PAS A PAS) -->
+        <section id="view-formulari" class="app-view" aria-labelledby="heading-formulari">
+            <h2 id="heading-formulari" style="display: none;">Formulari de Registre</h2>
+            
+            <div class="wizard-container">
+                <!-- Barra superior de progrés del formulari -->
+                <div class="wizard-header">
+                    <div class="wizard-title">
+                        <h2 id="wizard-step-title">Registre d'Observació</h2>
+                        <p>Completa la pauta interactiva durant o després del taller.</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <span class="progress-text">0% completat</span>
+                    </div>
+                </div>
+
+                <form id="pauta-wizard-form" onsubmit="event.preventDefault();">
+                    
+                    <!-- PAS 0: Dades Generals i Context -->
+                    <div class="wizard-step step-0 active" id="step-dades-generals">
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 0.5rem;">📝 1. Dades Generals del Taller</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Emplena els camps bàsics per identificar l'observació.</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="form-obs-data">Data de l'observació *</label>
+                                <input type="date" id="form-obs-data" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-hora-inici">Hora d'inici</label>
+                                <input type="time" id="form-obs-hora-inici">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-hora-fi">Hora de finalització</label>
+                                <input type="time" id="form-obs-hora-fi">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-durada">Durada aproximada (minuts)</label>
+                                <input type="number" id="form-obs-durada" value="90">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="form-obs-taller">Taller observat *</label>
+                                <input type="text" id="form-obs-taller" placeholder="Ex: Excavació paleontològica i el treball de camp..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-centre">Centre educatiu / Equipament</label>
+                                <input type="text" id="form-obs-centre" placeholder="Ex: Escola Miquel Crusafont...">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-grup">Grup escolar</label>
+                                <input type="text" id="form-obs-grup" placeholder="Ex: Classe A, 5è A, etc.">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-nivell">Nivell educatiu</label>
+                                <select id="form-obs-nivell">
+                                    <option value="" disabled selected>Selecciona nivell...</option>
+                                    <option value="Infantil">Educació Infantil (P3 - P5)</option>
+                                    <option value="Primària (Cicle Inicial)">Primària (Cicle Inicial)</option>
+                                    <option value="Primària (Cicle Mitjà)">Primària (Cicle Mitjà)</option>
+                                    <option value="Primària (Cicle Superior)">Primària (Cicle Superior)</option>
+                                    <option value="Secundària (ESO)">Secundària (ESO)</option>
+                                    <option value="Batxillerat">Batxillerat</option>
+                                    <option value="Cicles Formatius">Cicles Formatius</option>
+                                    <option value="Educació Especial">Educació Especial (NEE)</option>
+                                    <option value="Públic General / Familiar">Públic General / Familiar</option>
+                                    <option value="Altres">Altres perfils</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-educador">Nom de l'educador/a</label>
+                                <input type="text" id="form-obs-educador" placeholder="Nom de l'educador/a del taller">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-obs-observador">Persona observadora *</label>
+                                <input type="text" id="form-obs-observador" placeholder="El vostre nom" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="form-obs-incidencies">Observacions sobre incidències (Logística, retards, espai, etc.)</label>
+                                <textarea id="form-obs-incidencies" rows="3" placeholder="Anota qualsevol circumstància externa o incidència que pugui alterar el correcte funcionament del taller."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASSOS DE LA PAUTA DINÀMICA (GENERATS PER JS DE MANERA EXACTA) -->
+                    <div id="pauta-steps-container">
+                        <!-- Es generen els passos 1 al 7 de manera robusta via app.js -->
+                    </div>
+
+                    <!-- PAS 8: Observacions Qualitatives de Sintesi -->
+                    <div class="wizard-step step-8" id="step-qualitatiu">
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 0.5rem;">📝 Observacions qualitatives finals</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Recull exemples, descripcions literàries d'anècdotes i comentaris generals de síntesi.</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="form-obs-exemples">Exemples concrets, diàlegs i situacions destacables</label>
+                                <textarea id="form-obs-exemples" rows="5" placeholder="Ex: Durant el minut 20, l'alumne X ha dit 'això s'assembla a...'. L'educadora ha utilitzat una metàfora amb fusta per explicar la fossilització de les dents de dinosaure..."></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="form-obs-sintesi">Comentari final de síntesi i idees de millora *</label>
+                                <textarea id="form-obs-sintesi" rows="4" placeholder="Fes una síntesi general avaluant els punts forts i les àrees de millora observades per ajudar a potenciar futurs tallers."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peu del Formulari amb Navegació -->
+                    <div class="wizard-footer">
+                        <button type="button" id="btn-wizard-prev" class="btn btn-secondary" style="display: none;">
+                            <span>⬅</span> Enrere
+                        </button>
+                        
+                        <div style="display: flex; gap: 0.75rem; margin-left: auto;">
+                            <button type="button" id="btn-wizard-draft" class="btn btn-secondary" title="Desa com a esborrany sense finalitzar">
+                                <span>💾</span> Desa Esborrany
+                            </button>
+                            <button type="button" id="btn-wizard-next" class="btn btn-primary">
+                                Següent <span>➡</span>
+                            </button>
+                            <button type="button" id="btn-wizard-finish" class="btn btn-success" style="display: none;">
+                                <span>✓</span> Finalitza i Desa
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. VISTA: LLISTAT D'OBSERVACIONS REGISTRADES -->
+        <section id="view-llistat" class="app-view" aria-labelledby="heading-llistat">
+            <h2 id="heading-llistat" style="display: none;">Llistat de Registres</h2>
+            
+            <!-- Tauler de filtratge i cerca en temps real -->
+            <div class="filter-panel">
+                <div class="filter-group" style="flex: 2;">
+                    <label for="filter-cerca">Cerca de contingut</label>
+                    <input type="text" id="filter-cerca" placeholder="Cerca per taller, centre, educador o observador...">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-taller">Filtrar per Taller</label>
+                    <select id="filter-taller">
+                        <option value="">Tots els tallers</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-nivell">Nivell Educatiu</label>
+                    <select id="filter-nivell">
+                        <option value="">Tots els nivells</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-estat">Estat</label>
+                    <select id="filter-estat">
+                        <option value="">Tots els estats</option>
+                        <option value="done">Finalitzats</option>
+                        <option value="draft">Esborranys</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quadrícula d'observacions -->
+            <div id="observacions-grid" class="obs-grid">
+                <!-- Es carrega de manera dinàmica en app.js -->
+            </div>
+        </section>
+
+        <!-- 4. VISTA: IMPORTACIÓ / EXPORTACIÓ DE DADES -->
+        <section id="view-io" class="app-view" aria-labelledby="heading-io">
+            <h2 id="heading-io" style="display: none;">Gestió de Dades</h2>
+            
+            <div class="io-panel">
+                <!-- Caixa de descàrrega i exportació -->
+                <div class="io-box">
+                    <div class="io-icon">📤</div>
+                    <h4>Exportar Observacions</h4>
+                    <p>Descarrega totes les observacions desades al teu navegador per analitzar-les posteriorment en altres programes.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; width: 100%; flex-wrap: wrap; justify-content: center;">
+                        <button type="button" id="btn-export-csv" class="btn btn-primary" style="flex: 1; min-width: 160px; justify-content: center;">
+                            <span>📊</span> Exportar a CSV (Excel)
+                        </button>
+                        <button type="button" id="btn-export-json" class="btn btn-secondary" style="flex: 1; min-width: 160px; justify-content: center;">
+                            <span>💾</span> Exportar Respatller (JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Caixa de càrrega i importació -->
+                <div class="io-box" id="import-drag-area">
+                    <div class="io-icon">📥</div>
+                    <h4>Importar Observacions</h4>
+                    <p>Carrega un fitxer JSON de respatller de dades per restaurar o fusionar observacions prèvies.</p>
+                    <button type="button" class="btn btn-secondary" style="margin-top: 1rem;">
+                        Selecciona el fitxer JSON
+                    </button>
+                    <input type="file" id="import-file-input" style="display: none;" accept=".json">
+                    <span style="font-size: 0.75rem; color: var(--text-light);">o arrossega el fitxer aquí mateix</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- DETALL MODAL D'UNA OBSERVACIÓ (OVERLAY) -->
+    <div id="modal-detall" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titol-text">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titol-text">Fitxa de Taller</h3>
+                <button type="button" class="btn-close-modal" aria-label="Tanca la finestra detallada">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Emplenat dinàmic via app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ALERTA DE NOTIFICACIÓ DE SISTEMA (TOAST) -->
+    <div id="toast-alerta" class="toast" role="alert" aria-live="assertive">
+        <span>✅</span> Operació realitzada amb èxit
+    </div>
+
+    <!-- CARREGAR SCRIPTS AL FINAL -->
+    <script src="app.js"></script>
+</body>
+</html>
